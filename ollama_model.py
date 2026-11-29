@@ -3,6 +3,7 @@
 
 from ollama import ResponseError, chat
 
+MAX_MESSAGES = 20
 
 class OllamaModel:
     """A real AI model that runs on this computer through Ollama."""
@@ -26,7 +27,7 @@ class OllamaModel:
     def decide(self, instructions, history, tools):
         """Send the conversation and the tools. Return a reply or a tool request."""
         messages = [{"role": "system", "content": instructions}]
-        for message in history:
+        for message in history[-MAX_MESSAGES:]:
             if message["role"] == "tool":
                 messages = messages + self.tool_messages(message)
             else:
