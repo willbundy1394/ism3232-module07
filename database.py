@@ -127,3 +127,18 @@ def reject_request(db_file, number):
 def all_proposals(db_file):
     """Return every proposal (for the staff review list at the end of main.py)."""
     return query_all(db_file, "SELECT * FROM proposals ORDER BY proposal_id")
+
+
+def status_report(db_file):
+    """Count how many proposals are in each status."""
+    sql = "SELECT status, COUNT(*) AS proposals FROM proposals GROUP BY status ORDER BY status"
+    return query_all(db_file, sql)
+
+
+def restock(db_file, item_name, stock):
+    """Update the stock for one equipment item."""
+    change(
+        db_file,
+        "UPDATE equipment SET stock = ? WHERE item_name = ?",
+        (stock, item_name),
+    )

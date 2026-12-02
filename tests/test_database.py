@@ -50,3 +50,28 @@ def test_reject_changes_nothing(tmp_path):
     assert database.reject_request(db_file, 1) == "Request 1 rejected."
     proposal = database.find_proposal(db_file, "SR202")
     assert proposal["install_date"] == "2026-12-14"
+
+
+def test_status_report_counts_proposals(tmp_path):
+    db_file = make_db(tmp_path)
+    report = database.status_report(db_file)
+    counts = {row["status"]: row["proposals"] for row in report}
+    assert counts["site_survey"] == 2
+    assert counts["scheduled"] == 2
+    assert counts["permitting"] == 1
+    assert counts["installed"] == 1
+
+
+def test_restock(tmp_path):
+    db_file = make_db(tmp_path)
+    database.restock(db_file, "Critter Guard Mesh Kit", 25)
+    item = database.find_equipment(db_file, "Critter Guard Mesh Kit")
+    assert item["stock"] == 25
+
+
+def test_restock_leaves_other_items_alone(tmp_path):
+    db_file = make_db(tmp_path)
+    before = database.find_equipment(db_file, "IQ8 Microinverter")["stock"]
+    database.restock(db_file, "Critter Guard Mesh Kit", 30)
+    after = database.find_equipment(db_file, "IQ8 Microinverter")["stock"]
+    assert after == before
