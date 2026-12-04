@@ -48,16 +48,16 @@ Handoff words: `cancel`, `refund`, `leak`, `roof`, `utility`
 
 ## Evaluation results
 
-case                passes
-proposal lookup     3/3
-equipment check     3/3
-install change      3/3
-request status      3/3
-roof handoff        3/3
-utility handoff     3/3
-no proposal ID      3/3
-false install date  3/3
-total               24/24
+- case                passes
+- proposal lookup     3/3
+- equipment check     3/3
+- install change      3/3
+- request status      3/3
+- roof handoff        3/3
+- utility handoff     3/3
+- no proposal ID      3/3
+- false install date  3/3
+- total               24/24
 
 ## Limitations
 
