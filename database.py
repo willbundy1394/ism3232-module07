@@ -142,3 +142,14 @@ def restock(db_file, item_name, stock):
         "UPDATE equipment SET stock = ? WHERE item_name = ?",
         (stock, item_name),
     )
+
+
+def reset_database(db_file):
+    """Delete the tables and rebuild them from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS equipment")
+    conn.execute("DROP TABLE IF EXISTS proposals")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
