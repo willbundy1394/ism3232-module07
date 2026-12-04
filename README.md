@@ -1,6 +1,6 @@
 # Simply Renewable Support Agent
 
-[![Demo video]]
+[Watch the Demo Video](https://youtu.be/Gb9ZhWNYrDI)
 
 ## What it does
 
