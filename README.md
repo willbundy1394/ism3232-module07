@@ -64,7 +64,8 @@ Handoff words: `cancel`, `refund`, `leak`, `roof`, `utility`
 - The agent cannot verify that the person asking owns the proposal
 - Anyone who opens the app can use the Staff tab there is no sign in
 - Keyword handoff routing can miss unusual phrasing and a 3B local model on CPU can vary across runs even when all 8 cases scored `24/24` here
+- Sometimes Sunny's responses can be inconsistent, while correct he may change the wording of his response and leave out details he had said in previous responses
 
 ## AI use
 
-I used VS Code autocomplete for routine boilerplate and an AI assistant to help debug errors and troubleshoot edge cases across the project. I designed the database schema, tools, Streamlit interface, evaluation cases, and safety checks, and wrote and tested the code myself.
+I used VS Code autocomplete as a tool when working through my code and an AI assistant to help debug errors and troubleshoot edge cases across the project. I designed the database schema, tools, Streamlit interface, evaluation cases, and safety checks, and wrote and tested the code myself.
